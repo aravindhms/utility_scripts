@@ -1,1 +1,1 @@
- heroku buildpacks:set heroku/python
+heroku buildpacks:set heroku/python
