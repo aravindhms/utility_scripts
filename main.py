@@ -1,5 +1,5 @@
 import requests
-from amazon.paapi import AmazonAPI
+# from amazon.paapi import AmazonAPI
 from bs4 import BeautifulSoup
 import time
 
@@ -12,20 +12,23 @@ def telegram_bot_sendtext(aff_url):
     # print(soup)
 
     # displaying the title
-    desc=soup.find("span", {"id": "productTitle"}).getText()
-    mrp=soup.find("span", {"class": "priceBlockStrikePriceString a-text-strike"} ).getText()
-    deal=soup.find("span", {"id": "priceblock_dealprice"} ).getText()
-    print(mrp)
+    desc = soup.find("span", {"id": "productTitle"}).getText()
+    mrp = soup.find("span", {"class": "a-price a-text-price a-size-base"}).getText()
+    mrp=mrp[:len(mrp)//2]
+    deal = soup.find("span", {"class": "a-price a-text-price a-size-medium apexPriceToPay"}).getText()
+    deal = deal[:len(deal) // 2]
+    # deal=soup.find("span", {"id": "priceblock_dealprice"} ).getText()
+    print()
 
-    bot_token = '1440118682:AAGvTa4v4o-gwrl2Ud-THj3jMuKQX39Zn7I'
-    bot_chatID = '@dealsnofferschannel'
-    final=desc.strip()[0:100] +'\n\n' +' ❌ ' + "MRP : " + mrp +'\n\n' +' ✅ '+"Deal Price : " + deal +'\n\n' + aff_url
+    # bot_token = '1440118682:AAGvTa4v4o-gwrl2Ud-THj3jMuKQX39Zn7I'
+    # bot_chatID = '@dealsnofferschannel'
+    final = desc.strip()[0:100] +'\n\n' +' ❌ ' + "MRP : " + mrp +'\n\n' +' ✅ '+"Deal Price : " + deal +'\n\n' + aff_url
     print(final)
-    send_text = 'https://api.telegram.org/bot' + bot_token + '/sendMessage?chat_id=' + bot_chatID + '&parse_mode=markdown&text=' + final
+    # send_text = 'https://api.telegram.org/bot' + bot_token + '/sendMessage?chat_id=' + bot_chatID + '&parse_mode=markdown&text=' + final
 
-    response = requests.get(send_text)
+    # response = requests.get(send_text)
 
-    return response.json()
+    # return response.json()
 
 filepath = 'Amazon.txt'
 with open(filepath,'r+') as fp:
