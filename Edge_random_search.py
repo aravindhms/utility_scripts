@@ -24,7 +24,7 @@ driver.get("https://www.bing.com/")
 # Perform 10 random searches
 for i in range(40):
     # Generate a random search query
-    search_query = generate_random_text(5)
+    search_query = generate_random_text(3)
 
     # Find the search box and input the query using XPath
     search_box = driver.find_element(By.XPATH, '//*[@id="sb_form_q"]')
@@ -35,7 +35,7 @@ for i in range(40):
     search_box.submit()
 
     # Wait for the search results to load
-    time.sleep(5)
+    time.sleep(3)
 
 # Close the browser window
 driver.quit()
